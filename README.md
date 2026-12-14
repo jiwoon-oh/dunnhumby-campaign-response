@@ -2,17 +2,11 @@
 
 [한국어](README.ko.md)
 
-Full case study: https://jiwoon-oh.github.io/portfolio/projects/dunnhumby-customer/case2/
+How much does campaign targeting change the story a retailer sees in weekly spending? For my part of a team project, I analyzed campaign response by type and prior spending tier. I later added a lead-effect test and consolidated the analysis pipeline.
 
-This repository covers a campaign-by-tier analysis of the Dunnhumby data, which grew out of a team project in which hypotheses were divided among team members. The lead-effect test and the single-source pipeline were added after the team project.
+**2,500 households × 69 weeks = 172,500 household-weeks.** Campaigns reached 94.1% of high spenders and 25.2% of low spenders. I compared each household with its own spending history, adjusting for common week effects. None of the three campaign-type estimates for low spenders was distinguishable from zero. Among high spenders, the negative Type C association survived multiple-comparison correction, but spending was already lower in the four weeks before first exposure. Selection and timing limit what we can attribute to the campaign.
 
-## Research question
-
-Using Dunnhumby's household transactions and campaign records, I examined whether changes in weekly spending during campaign periods differed across **low-, medium-, and high-spending households**. A comparison of households that received campaigns with those that did not could be misleading: a retailer might send more offers to customers who already spend a lot.
-
-I defined spending tiers using pre-campaign data, built a household-week panel, and estimated campaign-by-tier associations using household and week fixed effects with household-clustered standard errors. I then checked pre-trends, applied a multiple-comparison correction, and ran a placebo-style comparison and a lead-effect test.
-
-**The main finding was a negative association between Type C campaigns and weekly spending among high-spending households.** It survived the multiple-comparison correction. The pooled +242% difference for low spenders (any campaign active versus quiet weeks, no fixed effects) is a different quantity from the fixed-effects estimates, which compare one campaign type with a household's own other weeks; none of the three campaign-type estimates for low spenders under fixed effects is distinguishable from zero (smallest raw p = 0.163). The Type C estimate also cannot be read as a campaign effect. In the four weeks just before a household's first Type C week, its spending was already lower (Lead4 −9.02), though not in weeks five to eight, and I cannot separate how households were selected, anticipation, and the Type A and B campaigns running at that time. I therefore report an association, not a campaign effect.
+[Panel construction](h2_stage3_panel.ipynb) · [Fixed-effects model](h2_stage6_main_regression.ipynb) · [Adjusted results](outputs/fe_bh_table.csv) · [Pre-exposure estimates](outputs/lead_effect_coefficients.csv) · [Case study](https://jiwoon-oh.github.io/portfolio/projects/dunnhumby-customer/case2/)
 
 ## 0. Analysis decisions made in advance
 
